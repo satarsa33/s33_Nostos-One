@@ -55,18 +55,21 @@ Without a MIDI keyboard you can use the on-screen keyboard or the computer keys:
 
 ### Modules
 
-Keyboard (note and velocity), Oscillator (sine, triangle, saw, square; octave, semitone, fine), **Sync Osc** (hard sync with modulatable ratio), **FM** (ratio and index, with an input to modulate the index), Noise, LFO, 3-input Mixer, **Ladder Filter** (24 dB/oct, resonant, with saturation), **High-pass**, ADSR, VCA, Mod Wheel, Delay (also **tempo-synced**), Reverb, Chorus, **Drive** (soft tanh saturation with 4x oversampling, tone control and automatic level compensation; master only, best placed before chorus and delay), Output.
+Keyboard (note and velocity), Oscillator (sine, triangle, saw, square; octave, semitone, fine), **Sync Osc** (hard sync with modulatable ratio), **FM** (ratio and index, with an input to modulate the index), Noise, LFO, 3-input Mixer, **Ladder Filter** (24 dB/oct, resonant, with saturation), **High-pass**, ADSR, VCA, Mod Wheel, Delay (also **tempo-synced**), Reverb, Chorus, Output.
 
 Modules to the left of the dashed line are **per voice** (copied up to 8 times); those on the right are **master** (once). A module's position decides which zone it belongs to.
 
 ### Polyphony
 
-1, 4 or 8 voices with voice allocation and oldest-voice stealing, glide, pitch bend and mod wheel (CC 1).
+1, 4 or 8 voices with voice allocation and oldest-voice stealing, glide, pitch bend, mod wheel (CC 1) and **sustain pedal** (CC 64, or the space bar on the computer keyboard).
+
+All presets are level-matched to the same loudness, and a **safety soft-clipper** on the master output keeps loud chords from distorting digitally. Knob changes are smoothed, so turning a control while playing does not click.
 
 ### Board
 
 - drag from one circle to another to connect; click a module or a cable to edit it;
 - double-click a selected cable to delete it;
+- **Tidy** rearranges the modules into clean columns (the board grows taller if the patch needs it);
 - cables with an amount (for instance envelope → filter) get their own knob in the module's panel.
 
 ### Panel
@@ -77,6 +80,8 @@ The panel adapts to the preset with a dedicated **model** (Minimoog, FM, Organ, 
 - **Touch Dynamics** from MIDI velocity (see below);
 - a **preset** monitor, **oscilloscope** and **spectrum**;
 - an on-screen keyboard with pitch and mod wheels, and an octave display.
+
+The panel is laid out so that about half of the presets (pianos, Rhodes, Farfisa, bells, percussion…) fit a 1440×900 screen without scrolling; the larger Minimoog, Hammond and Pad models scroll a little, with the keyboard always in view. Waveforms are chosen with small icon buttons.
 
 ### Touch Dynamics
 
@@ -152,7 +157,7 @@ Chrome identifies a PWA by the manifest `id` field, resolved **against the site'
 - **It has not been judged by ear by its author**: structure, import, offline mode and audio behavior were checked with automated tests, but the sounds need to be judged and tweaked by ear.
 - No real phaser, spring reverb or Leslie (the Hammond presets approximate the Leslie with tremolo and chorus); the string machines lack the original's phaser.
 - The pianos and the Rhodes are **FM synthesis**, not samples: they sound like synthetic pianos.
-- MIDI inputs handled: notes with velocity, pitch bend, CC 1. **Not** handled: sustain pedal, aftertouch, program change.
+- MIDI inputs handled: notes with velocity, pitch bend, CC 1, CC 64 (sustain). **Not** handled: aftertouch, program change.
 - The mixer has 3 inputs (chain two mixers if you need more).
 - The ladder filter uses an AudioWorklet; if it is unavailable the browser falls back to a simpler filter.
 - MIDI works only in Chrome and Edge, and only over HTTPS or on `localhost`.
@@ -160,7 +165,7 @@ Chrome identifies a PWA by the manifest `id` field, resolved **against the site'
 ## Ideas for the future
 
 - desktop package with **Electron** or **Tauri**;
-- sustain pedal and aftertouch;
+- aftertouch;
 - more modules (phaser, waveshaper, step sequencer).
 
 ---
